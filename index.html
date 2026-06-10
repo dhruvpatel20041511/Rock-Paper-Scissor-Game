@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play Rock Paper Scissors against the computer or a friend in Rock Paper Scissor Arena.">
+    <title>Rock Paper Scissors – Rock Paper Scissor Arena</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Auth guard -->
+    <script>
+        (function () {
+            if (!localStorage.getItem('rps_session')) {
+                window.location.replace('auth.html');
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- Background orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-orb bg-orb-4"></div>
+
+    <!-- ═══════════════════════════════════════════
+         MODE SELECTION SCREEN
+         ═══════════════════════════════════════════ -->
+    <div class="mode-screen" id="mode-screen">
+        <div class="mode-content">
+            <div class="mode-brand">
+                <span>⚔️</span>
+                <h1 class="mode-title">Rock Paper Scissor Arena</h1>
+                <span>⚔️</span>
+            </div>
+            <p class="mode-subtitle">Choose your game mode</p>
+
+            <!-- User bar inside mode screen -->
+            <div class="user-bar user-bar-mode" id="user-bar-mode">
+                <span class="user-greeting">👋 Welcome, <strong id="user-ingamename-mode">—</strong></span>
+                <button class="logout-btn" id="btn-logout-mode" aria-label="Logout">🚪 Logout</button>
+            </div>
+
+            <div class="mode-cards">
+                <!-- vs Computer -->
+                <button class="mode-card" id="btn-mode-pvc" aria-label="Play vs Computer">
+                    <div class="mode-card-glow mode-card-glow-pvc"></div>
+                    <div class="mode-card-icon">🤖</div>
+                    <h2 class="mode-card-title">vs Computer</h2>
+                    <p class="mode-card-desc">Battle the AI in single-player mode. Test your luck and strategy!</p>
+                    <div class="mode-card-tag">Solo</div>
+                </button>
+
+                <!-- vs Player -->
+                <button class="mode-card" id="btn-mode-pvp" aria-label="Play vs Player">
+                    <div class="mode-card-glow mode-card-glow-pvp"></div>
+                    <div class="mode-card-icon">🧑‍🤝‍🧑</div>
+                    <h2 class="mode-card-title">vs Player</h2>
+                    <p class="mode-card-desc">Challenge a friend on the same device. Picks are hidden — no peeking!</p>
+                    <div class="mode-card-tag mode-card-tag-pvp">2 Players</div>
+                </button>
+            </div>
+
+            <p class="mode-hint">⌨️ Press <kbd>1</kbd> for CPU · <kbd>2</kbd> for PvP</p>
+        </div>
+    </div>
+
+    <!--GAME CONTAINER (PvC + PvP share this shell)-->
+
+    <div class="container hidden" id="game-container">
+
+        <header class="header" id="game-header">
+            <div class="header-top">
+                <button class="back-btn" id="btn-back-to-mode" aria-label="Back to mode selection">← Mode</button>
+                <h1 class="title" id="game-title">
+                    <span class="title-icon">⚔️</span>
+                    Rock Paper Scissors
+                    <span class="title-icon">⚔️</span>
+                </h1>
+                <div style="width:80px"></div>
+            </div>
+            <p class="subtitle" id="game-subtitle">Choose your weapon and battle!</p>
+        </header>
+
+        <div class="user-bar" id="user-bar">
+            <span class="user-greeting">
+                <span id="mode-badge" class="mode-badge mode-badge-pvc">🤖 vs CPU</span>
+                Playing as <strong id="user-ingamename">—</strong>
+            </span>
+            <button class="logout-btn" id="btn-logout" aria-label="Logout">🚪 Logout</button>
+        </div>
+
+        <div id="pvc-section">
+            <section class="scoreboard" id="scoreboard">
+                <div class="score-card score-card-player" id="player-score-card">
+                    <span class="score-label">YOU</span>
+                    <span class="score-value" id="player-score">0</span>
+                </div>
+                <div class="score-card score-card-vs">
+                    <span class="score-label">ROUND</span>
+                    <span class="score-value" id="round-count">0</span>
+                </div>
+                <div class="score-card score-card-computer" id="computer-score-card">
+                    <span class="score-label">CPU</span>
+                    <span class="score-value" id="computer-score">0</span>
+                </div>
+            </section>
+
+            <section class="arena" id="battle-arena">
+                <div class="arena-side arena-player">
+                    <div class="arena-emoji" id="player-emoji">❓</div>
+                    <span class="arena-label">You</span>
+                </div>
+                <div class="arena-vs"><span>VS</span></div>
+                <div class="arena-side arena-computer">
+                    <div class="arena-emoji" id="computer-emoji">❓</div>
+                    <span class="arena-label">Computer</span>
+                </div>
+            </section>
+
+            <div class="result-banner hidden" id="result-banner">
+                <span class="result-text" id="result-text"></span>
+                <span class="result-detail" id="result-detail"></span>
+            </div>
+
+            <!-- Choices -->
+            <section class="choices" id="choices-section">
+                <p class="choices-label">Pick your move:</p>
+                <div class="choices-grid">
+                    <button class="choice-btn" id="btn-rock" data-choice="rock" aria-label="Choose Rock">
+                        <span class="choice-emoji">🪨</span>
+                        <span class="choice-name">Rock</span>
+                        <div class="choice-glow"></div>
+                    </button>
+                    <button class="choice-btn" id="btn-paper" data-choice="paper" aria-label="Choose Paper">
+                        <span class="choice-emoji">📄</span>
+                        <span class="choice-name">Paper</span>
+                        <div class="choice-glow"></div>
+                    </button>
+                    <button class="choice-btn" id="btn-scissors" data-choice="scissors" aria-label="Choose Scissors">
+                        <span class="choice-emoji">✂️</span>
+                        <span class="choice-name">Scissors</span>
+                        <div class="choice-glow"></div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Battle Log -->
+            <section class="history-section" id="history-section">
+                <div class="history-header">
+                    <h2 class="history-title">📜 Battle Log</h2>
+                    <button class="reset-btn" id="btn-reset" aria-label="Reset Game">🔄 Reset</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <p class="history-empty" id="history-empty">No battles yet — make your first move!</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- ─── PvP SECTION ─── -->
+        <div id="pvp-section" class="hidden">
+
+            <section class="scoreboard">
+                <div class="score-card score-card-player" id="pvp-p1-score-card">
+                    <span class="score-label" id="pvp-p1-label">Player 1</span>
+                    <span class="score-value" id="pvp-p1-score">0</span>
+                </div>
+                <div class="score-card score-card-vs">
+                    <span class="score-label">ROUND</span>
+                    <span class="score-value" id="pvp-round">0</span>
+                </div>
+                <div class="score-card score-card-computer" id="pvp-p2-score-card">
+                    <span class="score-label" id="pvp-p2-label">Player 2</span>
+                    <span class="score-value" id="pvp-p2-score">0</span>
+                </div>
+            </section>
+
+            <section class="arena" id="pvp-arena">
+                <div class="arena-side arena-player">
+                    <div class="arena-emoji" id="pvp-p1-emoji">❓</div>
+                    <span class="arena-label" id="pvp-arena-p1-label">Player 1</span>
+                </div>
+                <div class="arena-vs"><span>VS</span></div>
+                <div class="arena-side arena-computer">
+                    <div class="arena-emoji" id="pvp-p2-emoji">❓</div>
+                    <span class="arena-label" id="pvp-arena-p2-label">Player 2</span>
+                </div>
+            </section>
+
+            <div class="result-banner hidden" id="pvp-result-banner">
+                <span class="result-text" id="pvp-result-text"></span>
+                <span class="result-detail" id="pvp-result-detail"></span>
+            </div>
+
+            <div class="pvp-turn-box" id="pvp-turn-box">
+                <div class="pvp-turn-avatar" id="pvp-turn-avatar">🧑</div>
+                <p class="pvp-turn-label" id="pvp-turn-label">Player 1's Turn</p>
+                <p class="pvp-turn-hint" id="pvp-turn-hint">Pick your weapon secretly!</p>
+            </div>
+
+            <section class="choices" id="pvp-choices-section">
+                <p class="choices-label" id="pvp-choices-label">Player 1 — make your move:</p>
+                <div class="choices-grid">
+                    <button class="choice-btn" id="pvp-btn-rock" data-choice="rock" aria-label="Rock">
+                        <span class="choice-emoji">🪨</span>
+                        <span class="choice-name">Rock</span>
+                        <div class="choice-glow"></div>
+                    </button>
+                    <button class="choice-btn" id="pvp-btn-paper" data-choice="paper" aria-label="Paper">
+                        <span class="choice-emoji">📄</span>
+                        <span class="choice-name">Paper</span>
+                        <div class="choice-glow"></div>
+                    </button>
+                    <button class="choice-btn" id="pvp-btn-scissors" data-choice="scissors" aria-label="Scissors">
+                        <span class="choice-emoji">✂️</span>
+                        <span class="choice-name">Scissors</span>
+                        <div class="choice-glow"></div>
+                    </button>
+                </div>
+            </section>
+
+            <div class="pvp-handoff hidden" id="pvp-handoff">
+                <div class="pvp-handoff-icon" id="pvp-handoff-icon">✅</div>
+                <h3 class="pvp-handoff-title" id="pvp-handoff-title">Player 1 has chosen!</h3>
+                <p class="pvp-handoff-sub" id="pvp-handoff-sub">Pass the device to Player 2 — don't show the screen!</p>
+                <button class="submit-btn pvp-ready-btn" id="pvp-handoff-btn">
+                    <span class="btn-text">I'm Player 2 — Ready!</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+
+            <section class="history-section hidden" id="pvp-history-section">
+                <div class="history-header">
+                    <h2 class="history-title">📜 Battle Log</h2>
+                    <button class="reset-btn" id="pvp-btn-reset">🔄 Reset</button>
+                </div>
+                <div class="history-list" id="pvp-history-list">
+                    <p class="history-empty" id="pvp-history-empty">No battles yet — start playing!</p>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="footer">
+            <p>Built with ❤️ by Dhruv Patel</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

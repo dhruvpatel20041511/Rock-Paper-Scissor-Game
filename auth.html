@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login or create an account to play Rock Paper Scissors - Rock Paper Scissor Arena.">
+    <title>Rock Paper Scissor Arena – Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-orb bg-orb-4"></div>
+
+    <div class="auth-wrapper">
+
+        <div class="brand">
+            <span class="brand-icon">⚔️</span>
+            <span class="brand-name">Rock Paper Scissor Arena</span>
+        </div>
+
+        <div class="auth-card" id="auth-card">
+
+            <div class="panel active" id="panel-login">
+                <div class="panel-header">
+                    <h1 class="panel-title">Welcome Back</h1>
+                    <p class="panel-subtitle">Sign in to continue your battles</p>
+                </div>
+
+                <form class="auth-form" id="form-login" novalidate>
+
+                    <div class="field-group">
+                        <label class="field-label" for="login-ingamename">In-Game Name</label>
+                        <div class="field-wrap">
+                            <span class="field-icon">🎮</span>
+                            <input class="field-input" id="login-ingamename" type="text" placeholder="Your battle alias"
+                                autocomplete="username" required>
+                        </div>
+                        <span class="field-error" id="err-login-ingamename"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="login-name">Full Name</label>
+                        <div class="field-wrap">
+                            <span class="field-icon">🧑</span>
+                            <input class="field-input" id="login-name" type="text" placeholder="Your real name"
+                                autocomplete="name" required>
+                        </div>
+                        <span class="field-error" id="err-login-name"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="login-email">Email Address</label>
+                        <div class="field-wrap">
+                            <span class="field-icon">✉️</span>
+                            <input class="field-input" id="login-email" type="email" placeholder="you@example.com"
+                                autocomplete="email" required>
+                        </div>
+                        <span class="field-error" id="err-login-email"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="login-password">Password</label>
+                        <div class="field-wrap">
+                            <span class="field-icon">🔒</span>
+                            <input class="field-input" id="login-password" type="password"
+                                placeholder="Enter your password" autocomplete="current-password" required>
+                            <button type="button" class="toggle-pw" id="toggle-login-pw"
+                                aria-label="Toggle password">👁️</button>
+                        </div>
+                        <span class="field-error" id="err-login-password"></span>
+                    </div>
+
+                    <div class="forgot-row">
+                        <button type="button" class="link-btn" id="go-forgot">Forgot Password?</button>
+                    </div>
+
+                    <div class="form-error hidden" id="login-form-error"></div>
+
+                    <button type="submit" class="submit-btn" id="btn-login">
+                        <span class="btn-text">Sign In</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+
+                <p class="switch-text">
+                    Don't have an account?
+                    <button type="button" class="link-btn bold" id="go-signup-from-login">Create one</button>
+                </p>
+            </div>
+
+            <div class="panel" id="panel-signup">
+                <div class="panel-header">
+                    <h1 class="panel-title">Create Account</h1>
+                    <p class="panel-subtitle">Join the arena and start battling</p>
+                </div>
+
+                <form class="auth-form" id="form-signup" novalidate>
+
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label class="field-label" for="signup-name">First Name</label>
+                            <div class="field-wrap">
+                                <span class="field-icon">🧑</span>
+                                <input class="field-input" id="signup-name" type="text" placeholder="First name"
+                                    autocomplete="given-name" required>
+                            </div>
+                            <span class="field-error" id="err-signup-name"></span>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="signup-surname">Surname</label>
+                            <div class="field-wrap">
+                                <span class="field-icon">👤</span>
+                                <input class="field-input" id="signup-surname" type="text" placeholder="Last name"
+                                    autocomplete="family-name" required>
+                            </div>
+                            <span class="field-error" id="err-signup-surname"></span>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="signup-ingamename">In-Game Name</label>
+                        <div class="field-wrap">
+                            <span class="field-icon">🎮</span>
+                            <input class="field-input" id="signup-ingamename" type="text"
+                                placeholder="Choose your battle alias" required>
+                        </div>
+                        <span class="field-error" id="err-signup-ingamename"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="signup-email">Email Address</label>
+                        <div class="field-wrap">
+                            <span class="field-icon">✉️</span>
+                            <input class="field-input" id="signup-email" type="email" placeholder="you@example.com"
+                                autocomplete="email" required>
+                        </div>
+                        <span class="field-error" id="err-signup-email"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="signup-password">Password</label>
+                        <div class="field-wrap">
+                            <span class="field-icon">🔒</span>
+                            <input class="field-input" id="signup-password" type="password"
+                                placeholder="Min 8 characters" autocomplete="new-password" required>
+                            <button type="button" class="toggle-pw" id="toggle-signup-pw"
+                                aria-label="Toggle password">👁️</button>
+                        </div>
+                        <span class="field-error" id="err-signup-password"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="signup-confirm">Confirm Password</label>
+                        <div class="field-wrap">
+                            <span class="field-icon">🔐</span>
+                            <input class="field-input" id="signup-confirm" type="password"
+                                placeholder="Re-enter password" autocomplete="new-password" required>
+                        </div>
+                        <span class="field-error" id="err-signup-confirm"></span>
+                    </div>
+
+                    <div class="form-error hidden" id="signup-form-error"></div>
+
+                    <button type="submit" class="submit-btn" id="btn-signup">
+                        <span class="btn-text">Create Account</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+
+                <p class="switch-text">
+                    Already have an account?
+                    <button type="button" class="link-btn bold" id="go-login-from-signup">Sign in</button>
+                </p>
+            </div>
+
+            <!-- ═══════════════ FORGOT PASSWORD PANEL ═══════════════ -->
+            <div class="panel" id="panel-forgot">
+                <div class="panel-header">
+                    <h1 class="panel-title">Reset Password</h1>
+                    <p class="panel-subtitle">Verify your identity to regain access</p>
+                </div>
+
+                <!-- Step indicator -->
+                <div class="steps-indicator" id="steps-indicator">
+                    <div class="step active" id="step-dot-1">
+                        <span class="step-num">1</span>
+                        <span class="step-label">Email</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step-dot-2">
+                        <span class="step-num">2</span>
+                        <span class="step-label">OTP</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step-dot-3">
+                        <span class="step-num">3</span>
+                        <span class="step-label">New PW</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Email -->
+                <div class="forgot-step active" id="forgot-step-1">
+                    <p class="step-desc">Enter the email address linked to your account.</p>
+                    <div class="field-group">
+                        <label class="field-label" for="forgot-email">Email Address</label>
+                        <div class="field-wrap">
+                            <span class="field-icon">✉️</span>
+                            <input class="field-input" id="forgot-email" type="email" placeholder="you@example.com"
+                                required>
+                        </div>
+                        <span class="field-error" id="err-forgot-email"></span>
+                    </div>
+                    <div class="form-error hidden" id="forgot-step1-error"></div>
+                    <button type="button" class="submit-btn" id="btn-send-email-otp">
+                        <span class="btn-text">Send Verification Code</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </div>
+
+                <!-- Step 2: Email OTP -->
+                <div class="forgot-step" id="forgot-step-2">
+                    <p class="step-desc">A 6-digit code has been sent to your email inbox. Check spam if you don't see
+                        it. <span class="otp-hint" id="email-otp-hint"></span></p>
+                    <div class="field-group">
+                        <label class="field-label" for="forgot-email-otp">Email OTP</label>
+                        <div class="field-wrap otp-wrap">
+                            <span class="field-icon">📧</span>
+                            <input class="field-input otp-input" id="forgot-email-otp" type="text"
+                                placeholder="6-digit code" maxlength="6" inputmode="numeric" required>
+                        </div>
+                        <span class="field-error" id="err-forgot-email-otp"></span>
+                    </div>
+                    <button type="button" class="link-btn resend" id="btn-resend-email">Resend code</button>
+                    <div class="form-error hidden" id="forgot-step2-error"></div>
+                    <button type="button" class="submit-btn" id="btn-verify-email-otp">
+                        <span class="btn-text">Verify Email</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </div>
+
+                <!-- Step 3: New Password -->
+                <div class="forgot-step" id="forgot-step-3">
+                    <p class="step-desc">Set your new password.</p>
+                    <div class="field-group">
+                        <label class="field-label" for="new-password">New Password</label>
+                        <div class="field-wrap">
+                            <span class="field-icon">🔒</span>
+                            <input class="field-input" id="new-password" type="password" placeholder="Min 8 characters"
+                                required>
+                            <button type="button" class="toggle-pw" id="toggle-new-pw"
+                                aria-label="Toggle password">👁️</button>
+                        </div>
+                        <span class="field-error" id="err-new-password"></span>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="new-password-confirm">Confirm New Password</label>
+                        <div class="field-wrap">
+                            <span class="field-icon">🔐</span>
+                            <input class="field-input" id="new-password-confirm" type="password"
+                                placeholder="Re-enter new password" required>
+                        </div>
+                        <span class="field-error" id="err-new-password-confirm"></span>
+                    </div>
+                    <div class="form-error hidden" id="forgot-step3-error"></div>
+                    <button type="button" class="submit-btn success-btn" id="btn-reset-password">
+                        <span class="btn-text">Reset Password</span>
+                        <span class="btn-icon">✓</span>
+                    </button>
+                </div>
+
+                <p class="switch-text" style="margin-top:16px">
+                    <button type="button" class="link-btn bold" id="go-login-from-forgot">← Back to Sign In</button>
+                </p>
+            </div>
+
+        </div><!-- /auth-card -->
+
+        <p class="footer-note">Rock · Paper · Scissors · Rock Paper Scissor Arena © 2026</p>
+    </div>
+
+    <!-- EmailJS SDK for sending real emails -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>
